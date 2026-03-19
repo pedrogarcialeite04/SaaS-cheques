@@ -1,0 +1,61 @@
+@use "variables" as *;
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: $space-xs;
+}
+
+label {
+  font-size: $font-size-sm;
+  font-weight: 600;
+  color: #37415b;
+}
+
+input,
+select {
+  border: 1px solid #dbe3ff;
+  border-radius: $radius-sm;
+  background: #fff;
+  padding: 0.55rem 0.65rem;
+  color: #1f2a48;
+  transition: border-color 0.15s ease-out, box-shadow 0.15s ease-out, background 0.15s ease-out;
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.actions {
+  margin-top: 0.65rem;
+  display: flex;
+  justify-content: flex-end;
+  grid-column: 1 / -1;
+}
+
+.action-button {
+  @include button-primary;
+}
+
+#registro-message {
+  margin-top: 0.45rem;
+  font-size: 0.9rem;
+  display: none;
+}
+
+.saida {
+  display: none;
+}
+
+@media (max-width: 840px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+

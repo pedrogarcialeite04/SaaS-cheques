@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cheques Pro — Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <canvas id="particle-bg" aria-hidden="true"></canvas>
+
+    <div class="noise-overlay" aria-hidden="true"></div>
+
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar__top">
+        <div class="sidebar__brand">
+          <span class="sidebar__brand-text">Cheques</span>
+        </div>
+        <button class="sidebar__toggle" id="sidebar-toggle" aria-label="Fechar menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <nav class="sidebar__nav">
+        <span class="sidebar__label">Menu</span>
+        <a href="#" class="sidebar__link sidebar__link--active" data-section="dashboard">
+          <div class="sidebar__link-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          </div>
+          <span>Dashboard</span>
+          <div class="sidebar__link-indicator"></div>
+        </a>
+        <a href="#" class="sidebar__link" data-section="registrar">
+          <div class="sidebar__link-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+          </div>
+          <span>Registrar</span>
+          <div class="sidebar__link-indicator"></div>
+        </a>
+        <a href="#" class="sidebar__link" data-section="registros">
+          <div class="sidebar__link-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          </div>
+          <span>Registros</span>
+          <div class="sidebar__link-indicator"></div>
+        </a>
+      </nav>
+
+      <div class="sidebar__bottom">
+        <div class="sidebar__user">
+          <div class="sidebar__avatar">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <div class="sidebar__user-info">
+            <span class="sidebar__user-name">Administrador</span>
+            <span class="sidebar__version">theze</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-wrapper" id="main-wrapper">
+      <header class="topbar">
+        <button class="topbar__menu-btn" id="mobile-menu-btn" aria-label="Abrir menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <div class="topbar__title" id="topbar-title">
+          <h1>Dashboard</h1>
+          <p>Visão geral do controle de cheques</p>
+        </div>
+        <div class="topbar__actions">
+          <div class="topbar__clock" id="topbar-clock"></div>
+          <div class="topbar__divider"></div>
+          <button type="button" class="btn btn--ghost" id="btn-limpar-filtros">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+            <span>Limpar filtros</span>
+          </button>
+          <button type="button" class="btn btn--primary" id="btn-exportar">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Exportar CSV</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="page-content" id="page-content">
+        <!-- SECTION: Dashboard -->
+        <section class="section section--active" id="section-dashboard">
+          <div class="section__greeting gsap-fade" id="greeting">
+            <h2>Bom dia!</h2>
+            <p>Aqui está o resumo do seu controle de cheques</p>
+          </div>
+
+          <div class="metrics-grid">
+            <div class="metric-card metric-card--total gsap-card">
+              <div class="metric-card__shimmer"></div>
+              <div class="metric-card__icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+              </div>
+              <div class="metric-card__body">
+                <span class="metric-card__label">Total de Cheques</span>
+                <span class="metric-card__value" id="metric-total">0</span>
+              </div>
+              <div class="metric-card__accent"></div>
+            </div>
+            <div class="metric-card metric-card--entrada gsap-card">
+              <div class="metric-card__shimmer"></div>
+              <div class="metric-card__icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+              </div>
+              <div class="metric-card__body">
+                <span class="metric-card__label">Entradas</span>
+                <span class="metric-card__value" id="metric-entradas">R$ 0,00</span>
+              </div>
+              <div class="metric-card__accent"></div>
+            </div>
+            <div class="metric-card metric-card--saida gsap-card">
+              <div class="metric-card__shimmer"></div>
+              <div class="metric-card__icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+              </div>
+              <div class="metric-card__body">
+                <span class="metric-card__label">Saídas</span>
+                <span class="metric-card__value" id="metric-saidas">R$ 0,00</span>
+              </div>
+              <div class="metric-card__accent"></div>
+            </div>
+            <div class="metric-card metric-card--saldo gsap-card">
+              <div class="metric-card__shimmer"></div>
+              <div class="metric-card__icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              </div>
+              <div class="metric-card__body">
+                <span class="metric-card__label">Saldo</span>
+                <span class="metric-card__value" id="metric-saldo">R$ 0,00</span>
+              </div>
+              <div class="metric-card__accent"></div>
+            </div>
+          </div>
+
+          <div class="card card--table gsap-card">
+            <div class="card__header">
+              <div class="card__header-left">
+                <div class="card__header-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                </div>
+                <h2>Últimos Registros</h2>
+              </div>
+              <a href="#" class="card__link" data-goto="registros">
+                Ver todos
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+              </a>
+            </div>
+            <div class="table-wrapper">
+              <table id="tabela-dashboard" aria-label="Últimos cheques registrados">
+                <thead>
+                  <tr>
+                    <th>Data</th>
+                    <th>Valor</th>
+                    <th>Tipo</th>
+                    <th>Cliente</th>
+                    <th>Nº Cheque</th>
+                    <th>Vencimento</th>
+                  </tr>
+                </thead>
+                <tbody id="corpo-dashboard">
+                  <tr>
+                    <td class="no-data" colspan="6">
+                      <div class="empty-state">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                        <span>Nenhum registro ainda</span>
+                        <a href="#" class="empty-state__action" data-goto="registrar">Registrar primeiro cheque</a>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION: Registrar -->
+        <section class="section" id="section-registrar">
+          <div class="card card--form gsap-card">
+            <div class="card__header">
+              <div class="card__header-left">
+                <div class="card__header-icon card__header-icon--primary">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+                </div>
+                <div>
+                  <h2>Registrar Cheque</h2>
+                  <p class="card__subtitle">Preencha os dados abaixo para registrar</p>
+                </div>
+              </div>
+              <span class="card__badge">Novo</span>
+            </div>
+            <form id="cheque-form" class="form-grid">
+              <div class="field gsap-field">
+                <label for="valor">Valor (R$)</label>
+                <div class="input-wrapper">
+                  <span class="input-prefix">R$</span>
+                  <input id="valor" type="number" min="0" step="0.01" placeholder="1.500,00" required />
+                </div>
+              </div>
+              <div class="field gsap-field">
+                <label for="tipo">Tipo</label>
+                <div class="select-wrapper">
+                  <select id="tipo" required>
+                    <option value="">Selecione o tipo</option>
+                    <option value="Entrada">Entrada</option>
+                    <option value="Saída">Saída</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field gsap-field">
+                <label for="cliente">Nome do cliente</label>
+                <input id="cliente" type="text" required placeholder="Ex: Maria Silva" />
+              </div>
+              <div class="field gsap-field">
+                <label for="numero">Número do cheque</label>
+                <input id="numero" type="text" required placeholder="000123" list="cheque-numeros" />
+                <datalist id="cheque-numeros"></datalist>
+              </div>
+              <div class="field gsap-field">
+                <label for="vencimento">Data de vencimento</label>
+                <input id="vencimento" type="date" required />
+              </div>
+              <div class="field gsap-field">
+                <label for="banco">Banco</label>
+                <input id="banco" type="text" required placeholder="Ex: Itaú" />
+              </div>
+              <div class="field gsap-field">
+                <label for="agencia">Agência</label>
+                <input id="agencia" type="text" required placeholder="0000" />
+              </div>
+              <div class="field gsap-field">
+                <label for="conta">Conta</label>
+                <input id="conta" type="text" required placeholder="123456-7" />
+              </div>
+              <div class="field gsap-field">
+                <label for="cpf">CPF</label>
+                <input id="cpf" type="text" required placeholder="000.000.000-00" />
+              </div>
+              <div class="field saida gsap-field" id="saida-destino-field">
+                <label for="destino">Para onde foi?</label>
+                <input id="destino" type="text" placeholder="Ex: Fornecedor ABC" />
+              </div>
+              <div class="field saida gsap-field" id="saida-recebedor-field">
+                <label for="recebedor">Quem recebeu?</label>
+                <input id="recebedor" type="text" placeholder="Ex: João Silva" />
+              </div>
+              <div class="form-actions">
+                <button class="btn btn--secondary" type="reset">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+                  <span>Limpar</span>
+                </button>
+                <button class="btn btn--primary btn--lg" type="submit">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Registrar Cheque</span>
+                </button>
+              </div>
+            </form>
+            <div id="registro-message" role="status" aria-live="polite"></div>
+
+            <div id="saida-cheques-container" class="saida-cheques">
+              <div class="saida-cheques__header">
+                <div>
+                  <h3>Cheques disponíveis para saída</h3>
+                  <p>Selecione um cheque de entrada para registrar a saída em cima dele.</p>
+                </div>
+                <div class="saida-cheques__meta" id="saida-cheques-meta"></div>
+              </div>
+              <div class="saida-cheques__grid" id="saida-cheques-list">
+                <!-- Populado dinamicamente -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION: Registros -->
+        <section class="section" id="section-registros">
+          <div class="card card--table gsap-card">
+            <div class="card__header">
+              <div class="card__header-left">
+                <div class="card__header-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                </div>
+                <h2>Todos os Registros</h2>
+              </div>
+              <span class="card__count" id="registros-count">0 cheques</span>
+            </div>
+            <div class="filters-row">
+              <div class="filter-item">
+                <label for="filtro-tipo">Tipo</label>
+                <div class="select-wrapper">
+                  <select id="filtro-tipo">
+                    <option value="Todos">Todos</option>
+                    <option value="Entrada">Entrada</option>
+                    <option value="Saída">Saída</option>
+                  </select>
+                </div>
+              </div>
+              <div class="filter-item filter-item--grow">
+                <label for="filtro-busca">Pesquisar</label>
+                <div class="search-wrapper">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                  <input id="filtro-busca" type="search" placeholder="Buscar por cliente, cheque, banco..." />
+                </div>
+              </div>
+            </div>
+            <div class="summary" id="summary"></div>
+            <div class="table-wrapper">
+              <table id="tabela-cheques" aria-label="Tabela de cheques registrados">
+                <thead>
+                  <tr>
+                    <th>Data</th>
+                    <th>Valor</th>
+                    <th>Tipo</th>
+                    <th>Cliente</th>
+                    <th>Nº Cheque</th>
+                    <th>Vencimento</th>
+                    <th>Status</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="corpo-tabela">
+                  <tr>
+                    <td class="no-data" colspan="9">
+                      <div class="empty-state">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                        <span>Nenhum registro até o momento</span>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+    <div class="details-overlay" id="details-overlay" aria-hidden="true">
+      <div class="details-card" role="dialog" aria-modal="true" aria-labelledby="details-title">
+        <div class="details-card__header">
+          <h3 id="details-title">Detalhes da Saída</h3>
+          <button type="button" class="details-card__close" id="details-close" aria-label="Fechar detalhes">×</button>
+        </div>
+        <div class="details-card__content">
+          <div class="details-item">
+            <span class="details-item__label">Cliente</span>
+            <strong class="details-item__value" id="details-cliente">-</strong>
+          </div>
+          <div class="details-item">
+            <span class="details-item__label">Cheque</span>
+            <strong class="details-item__value" id="details-cheque">-</strong>
+          </div>
+          <div class="details-item">
+            <span class="details-item__label">Valor</span>
+            <strong class="details-item__value" id="details-valor">-</strong>
+          </div>
+          <div class="details-item">
+            <span class="details-item__label">Destino</span>
+            <strong class="details-item__value" id="details-destino">-</strong>
+          </div>
+          <div class="details-item">
+            <span class="details-item__label">Recebedor</span>
+            <strong class="details-item__value" id="details-recebedor">-</strong>
+          </div>
+          <div class="details-item">
+            <span class="details-item__label">Data da saída</span>
+            <strong class="details-item__value" id="details-data">-</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="toast-stack" id="toast-stack" aria-live="polite" aria-atomic="true"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r152/three.min.js"></script>
+    <script type="module" src="script.js"></script>
+  </body>
+</html>

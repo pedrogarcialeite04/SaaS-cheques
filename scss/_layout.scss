@@ -1,0 +1,118 @@
+@use "variables" as *;
+
+.app-header {
+  width: min(980px, 95%);
+  margin: 0.9rem auto 0.4rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: $radius-lg;
+  border: 1px solid rgba(233, 237, 255, 0.9);
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 8px 24px rgba(31, 45, 83, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  backdrop-filter: blur(10px);
+  position: relative;
+  z-index: 2;
+}
+
+.app-header__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.app-header__logo {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, $primary, lighten($primary, 12%));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.85rem;
+  box-shadow: 0 8px 18px rgba(51, 78, 217, 0.35);
+}
+
+.app-header__titles {
+  h1 {
+    font-size: 1.05rem;
+    color: $text;
+  }
+
+  p {
+    font-size: 0.78rem;
+    color: #66739a;
+  }
+}
+
+.app-header__actions {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.container {
+  width: min(980px, 95%);
+  margin: 0.5rem auto 1.2rem;
+  background: $card;
+  border-radius: $radius-lg;
+  border: 1px solid $border-soft;
+  box-shadow: $shadow-soft;
+  overflow: hidden;
+  position: relative;
+  z-index: 1;
+}
+
+.hero {
+  background: $primary;
+  color: #fff;
+  padding: 1rem 1.2rem;
+
+  h2 {
+    font-size: $font-size-h1;
+    margin: 0;
+  }
+
+  p {
+    margin-top: 0.2rem;
+    color: #d7deff;
+    font-size: 0.95rem;
+  }
+}
+
+.content {
+  padding: 1rem 1.2rem 1.3rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.card {
+  @include card;
+  padding: 1rem;
+
+  h2 {
+    margin-bottom: 0.6rem;
+    color: #22325e;
+  }
+}
+
+@media (max-width: 840px) {
+  .content {
+    padding-inline: 0.9rem;
+  }
+
+  .app-header {
+    padding-inline: 0.8rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .app-header__actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
+
